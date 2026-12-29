@@ -43,7 +43,7 @@ function App() {
         setExpenses(res.data.data);
       }
     } catch {
-      setError('Server sathe connect nathi thai shakyu. Backend chalu chhe ke nahi check karo.');
+      setError('Could not connect to the server. Check whether the backend is running.');
     }
   };
 
@@ -64,7 +64,7 @@ function App() {
         setInputText('');
       }
     } catch {
-      setError('AI expense parse karva ma error aavi. Fari try karo.');
+      setError('An error occurred while processing the expense. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -77,7 +77,7 @@ function App() {
         setExpenses((prev) => prev.filter((item) => item._id !== id));
       }
     } catch {
-      setError('Expense delete nathi thayo.');
+      setError('The expense has not been deleted..');
     }
   };
 
@@ -91,7 +91,7 @@ function App() {
         setAdvice(res.data.advice);
       }
     } catch {
-      setError('AI advice generate karva ma error aavi.');
+      setError('An error occurred while generating the AI advice.');
     } finally {
       setAdviceLoading(false);
     }
@@ -130,12 +130,13 @@ function App() {
         <form onSubmit={handleAddExpense}>
           <label>
             <Sparkles size={18} color="#818cf8" />
-            Tamaro kharcho sadhi bhasha ma lakho (AI automatic category & amount alag karshe)
+            
+Enter your expense in plain language (the system will automatically separate the category and the amount).
           </label>
           <div className="input-group">
             <input
               type="text"
-              placeholder="Ex: Zomato ma 320 pizza ane 150 auto bhada..."
+              placeholder="Ex: Zomato 320 pizza and 150 auto rent..."
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               disabled={loading}
@@ -146,7 +147,7 @@ function App() {
             </button>
           </div>
           <p className="hint">
-            Tip: Ek sathe multiple kharcha pan lakhi shako chho (jem ke: "500 petrol, 1200 shoes ane 90 chai nasta").
+            Tip: You can also write multiple expenses at once (such as: "500 petrol, 1200 shoes and 90 chai snacks").").
           </p>
         </form>
 
@@ -260,7 +261,7 @@ function App() {
           <h3 className="section-title">Recent Expenses ({expenses.length})</h3>
           {expenses.length === 0 ? (
             <p style={{ color: '#94a3b8', fontSize: '0.95rem' }}>
-              Haji koi kharcho add nathi thayo. Upar AI box ma lakhi ne add karo!
+              No expense has been entered yet. Please enter it in the box above!
             </p>
           ) : (
             <div className="expense-list">

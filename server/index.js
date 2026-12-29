@@ -92,7 +92,7 @@ app.post('/api/ai-advice', async (req, res) => {
     if (expenses.length === 0) {
       return res.json({
         success: true,
-        advice: ['Pehla thoda kharcha add karo, pachhi AI tamne budget tips aapshe!'],
+        advice: ['First, incur some expenses, and then Ai will provide you with budget tips!'],
       });
     }
 
